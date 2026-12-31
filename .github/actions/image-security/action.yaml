@@ -18,7 +18,7 @@ inputs:
     description: Trivy CLI version to install.
     required: false
     # renovate: datasource=github-releases depName=aquasecurity/trivy
-    default: v0.70.0
+    default: v0.77.0
   artifact-suffix:
     description: Suffix for uploaded artifact names.
     required: false
