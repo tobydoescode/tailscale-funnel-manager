@@ -11,7 +11,7 @@ vars:
   GO_CACHE_VOLUMES: -v funnel-manager-gomod:/go/pkg/mod -v funnel-manager-gobuild:/root/.cache/go-build
   # The image the containerized Go tasks run in.
   # renovate: datasource=docker depName=golang
-  GO_IMAGE: golang:1.26-alpine
+  GO_IMAGE: golang:1.27-alpine
 
 tasks:
   test:
