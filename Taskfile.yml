@@ -9,17 +9,20 @@ vars:
   PLATFORM: linux/arm64
   LOCAL_URL: http://localhost:8080
   GO_CACHE_VOLUMES: -v funnel-manager-gomod:/go/pkg/mod -v funnel-manager-gobuild:/root/.cache/go-build
+  # The image the containerized Go tasks run in.
+  # renovate: datasource=docker depName=golang
+  GO_IMAGE: golang:1.26-alpine
 
 tasks:
   test:
     desc: Run Go unit tests (containerized; no local Go required)
     cmds:
-      - docker run --rm -v {{.TASKFILE_DIR}}:/src {{.GO_CACHE_VOLUMES}} -w /src golang:1.26-alpine go test ./...
+      - docker run --rm -v {{.TASKFILE_DIR}}:/src {{.GO_CACHE_VOLUMES}} -w /src {{.GO_IMAGE}} go test ./...
 
   tidy:
     desc: Run go mod tidy (containerized)
     cmds:
-      - docker run --rm -v {{.TASKFILE_DIR}}:/src {{.GO_CACHE_VOLUMES}} -w /src golang:1.26-alpine go mod tidy
+      - docker run --rm -v {{.TASKFILE_DIR}}:/src {{.GO_CACHE_VOLUMES}} -w /src {{.GO_IMAGE}} go mod tidy
 
   build:
     desc: Build funnel-manager ARM64 image

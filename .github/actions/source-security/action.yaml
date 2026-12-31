@@ -16,7 +16,10 @@ runs:
 
     - name: Install actionlint
       shell: bash
-      run: go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      env:
+        # renovate: datasource=github-releases depName=rhysd/actionlint
+        ACTIONLINT_VERSION: v1.7.12
+      run: go install "github.com/rhysd/actionlint/cmd/actionlint@${ACTIONLINT_VERSION}"
 
     - name: Install shellcheck
       shell: bash
